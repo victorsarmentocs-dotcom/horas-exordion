@@ -2,7 +2,17 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const LOGIN = "gordao74";
-const PALAVRA = "exordion"; // filtro pelo título (sem diferenciar maiúsculas)
+// Classifica pelo título (sem diferenciar maiúsculas):
+//  - começa com [DEUSOLD]  -> deusold
+//  - senão, contém "exordion" -> exordion
+//  - senão, ignora o VOD
+// (o DEUSOLD precisa ser checado primeiro, pois os títulos dele também têm "!exordion")
+const servidor = (titulo) => {
+  const t = titulo.trim().toLowerCase();
+  if (t.startsWith("[deusold]")) return "deusold";
+  if (t.includes("exordion")) return "exordion";
+  return null;
+};
 const { TWITCH_CLIENT_ID: id, TWITCH_CLIENT_SECRET: secret } = process.env;
 if (!id || !secret) throw new Error("Defina TWITCH_CLIENT_ID e TWITCH_CLIENT_SECRET");
 
@@ -41,8 +51,9 @@ do {
       (cursor ? `&after=${cursor}` : "")
   );
   for (const v of j.data) {
-    if (v.title.toLowerCase().includes(PALAVRA))
-      novos.push({ id: v.id, date: dia(v.created_at), seconds: toSeconds(v.duration), title: v.title });
+    const server = servidor(v.title);
+    if (server)
+      novos.push({ id: v.id, date: dia(v.created_at), seconds: toSeconds(v.duration), server, title: v.title });
   }
   cursor = j.pagination?.cursor || "";
 } while (cursor);
