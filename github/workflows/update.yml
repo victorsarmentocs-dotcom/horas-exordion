@@ -1,0 +1,25 @@
+name: Atualizar VODs
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # a cada 30 minutos
+  workflow_dispatch:          # botão "Run workflow" para rodar na hora
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/fetch-vods.mjs
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+      - name: Salvar mudanças
+        run: |
+          git config user.name "vod-bot"
+          git config user.email "vod-bot@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || (git commit -m "Atualiza VODs" && git push)
