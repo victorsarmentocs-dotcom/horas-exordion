@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Horas no Exordion – gordao74</title>
+<meta name="claude:search" content="Painel semanal de horas de live no Exordion (Tibia) do streamer gordao74. Semana de segunda a domingo, meta de 20 horas, barra de progresso, horas por dia e histórico das últimas semanas. Parecido com um tracker de metas ou contador de horas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--text:#1c1830;--muted:#6b6784;--line:#e4e0f0;--accent:#7c3aed;--ok:#16a34a;--warn:#d97706;--bar:#ece8f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d1a;--card:#1a1730;--text:#efeafc;--muted:#9a95b8;--line:#2d2950;--accent:#a78bfa;--ok:#4ade80;--warn:#fbbf24;--bar:#26224a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0d1a;--card:#1a1730;--text:#efeafc;--muted:#9a95b8;--line:#2d2950;--accent:#a78bfa;--ok:#4ade80;--warn:#fbbf24;--bar:#26224a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.4rem;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.nav .range{font-weight:600;text-align:center;flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:8px 12px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.link{border:0;background:none;color:var(--muted);padding:2px 6px}
+.big{font-size:2.2rem;font-weight:700;line-height:1.1}
+.big small{font-size:1rem;color:var(--muted);font-weight:500}
+.track{height:16px;border-radius:99px;background:var(--bar);overflow:hidden;margin:12px 0 8px}
+.fill{height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.fill.done{background:var(--ok)}
+.status{font-size:.95rem}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:130px}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.75rem;color:var(--muted)}
+.day .col{width:100%;max-width:34px;background:var(--bar);border-radius:6px 6px 0 0;min-height:3px}
+.day.has .col{background:var(--accent)}
+.day.today{color:var(--text);font-weight:700}
+.day .v{margin-bottom:3px;color:var(--text);font-size:.72rem;white-space:nowrap}
+h2{font-size:1rem;margin:0 0 10px}
+.form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.form label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:3px}
+input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%}
+.f-date{flex:2 1 140px}.f-n{flex:1 1 70px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.empty{color:var(--muted);font-size:.9rem}
+.hist{display:flex;flex-direction:column;gap:7px}
+.h{display:grid;grid-template-columns:88px 1fr 70px;gap:8px;align-items:center;font-size:.85rem;cursor:pointer}
+.h .track{margin:0;height:10px}
+.h.sel{font-weight:700}
+.note{font-size:.8rem;color:var(--muted);margin-top:8px}
+.msg{font-size:.85rem;color:var(--warn);margin-top:8px;min-height:1em}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+  <h1>Horas no Exordion</h1>
+  <div class="sub">Canal <a href="https://www.twitch.tv/gordao74" style="color:var(--accent)">gordao74</a> · semana de segunda a domingo · meta de 20h</div>
+
+  <div class="note" id="upd" style="margin:-8px 0 12px"></div>
+
+  <div class="nav">
+    <button id="prev" aria-label="Semana anterior">‹</button>
+    <div class="range" id="range"></div>
+    <button id="next" aria-label="Próxima semana">›</button>
+  </div>
+
+  <div class="card">
+    <div class="big"><span id="total">0h 00min</span> <small>de 20h</small></div>
+    <div class="track"><div class="fill" id="fill" style="width:0%"></div></div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>Horas por dia</h2>
+    <div class="wrap"><div class="days" id="days"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>VODs desta semana</h2>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <h2>Últimas semanas</h2>
+    <div class="hist" id="hist"></div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var GOAL = 20*60;
+  var DAYS = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+  var entries = [];
+  var coll = null;
+  var follow = true;
+  var LS = "exordion-vods-v1";
+
+  function pad(n){return String(n).padStart(2,"0")}
+  function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+  function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+  function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);return x}
+  function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+  function fmtMin(m){return Math.floor(m/60)+"h "+pad(m%60)+"min"}
+  function dm(d){return pad(d.getDate())+"/"+pad(d.getMonth()+1)}
+  function $(id){return document.getElementById(id)}
+
+  var weekStart = mondayOf(new Date());
+
+  function weekMinutes(ws){
+    var a=iso(ws), b=iso(addDays(ws,6)), perDay=[0,0,0,0,0,0,0], tot=0;
+    entries.forEach(function(e){
+      if(e.date>=a && e.date<=b){
+        var idx=Math.round((parse(e.date)-ws)/864e5);
+        perDay[idx]+=e.minutes; tot+=e.minutes;
+      }
+    });
+    return {total:tot,perDay:perDay};
+  }
+
+  function render(){
+    var end=addDays(weekStart,6);
+    $("range").textContent = dm(weekStart)+" – "+dm(end)+"/"+end.getFullYear();
+    var w=weekMinutes(weekStart);
+    $("total").textContent=fmtMin(w.total);
+    var pct=Math.min(100,w.total/GOAL*100);
+    var fill=$("fill"); fill.style.width=pct+"%"; fill.className="fill"+(w.total>=GOAL?" done":"");
+    var left=GOAL-w.total;
+    $("status").textContent = left<=0
+      ? "Meta batida! "+(w.total>GOAL?"+"+fmtMin(w.total-GOAL)+" acima da meta.":"")
+      : Math.round(pct)+"% da meta · faltam "+fmtMin(left);
+
+    var todayIso=iso(new Date()), max=Math.max.apply(null,w.perDay.concat([60]));
+    var dh="";
+    for(var i=0;i<7;i++){
+      var d=addDays(weekStart,i), v=w.perDay[i];
+      dh+='<div class="day'+(v?' has':'')+(iso(d)===todayIso?' today':'')+'"><div class="v">'+(v?fmtMin(v).replace(" 00min","h"):"")+'</div><div class="col" style="height:'+Math.max(3,v/max*90)+'px"></div><div>'+DAYS[i]+'<br>'+dm(d)+'</div></div>';
+    }
+    $("days").innerHTML=dh;
+
+    var a=iso(weekStart), b=iso(end);
+    var list=entries.filter(function(e){return e.date>=a&&e.date<=b}).sort(function(x,y){return x.date<y.date?-1:1});
+    var L=$("list"); L.textContent="";
+    if(!list.length){L.innerHTML='<div class="empty">Nenhum VOD registrado nesta semana.</div>';}
+    list.forEach(function(e){
+      var r=document.createElement("div"); r.className="row";
+      var s=document.createElement("span"); var dd=parse(e.date);
+      s.textContent=DAYS[(dd.getDay()+6)%7]+" "+dm(dd)+" · "+fmtMin(e.minutes);
+      r.appendChild(s); L.appendChild(r);
+    });
+
+    var H=$("hist"); H.textContent="";
+    for(var k=0;k<8;k++){
+      var ws=addDays(mondayOf(new Date()),-7*k), t=weekMinutes(ws).total;
+      var row=document.createElement("div"); row.className="h"+(iso(ws)===iso(weekStart)?" sel":"");
+      row.innerHTML='<span>'+dm(ws)+' – '+dm(addDays(ws,6))+'</span><div class="track"><div class="fill'+(t>=GOAL?' done':'')+'" style="width:'+Math.min(100,t/GOAL*100)+'%"></div></div><span>'+fmtMin(t).replace(" ","&nbsp;")+'</span>';
+      (function(w0,isCur){row.onclick=function(){weekStart=w0;follow=isCur;render()}})(ws,k===0);
+      H.appendChild(row);
+    }
+  }
+
+  $("prev").onclick=function(){weekStart=addDays(weekStart,-7);follow=false;render()};
+  $("next").onclick=function(){weekStart=addDays(weekStart,7);follow=iso(weekStart)===iso(mondayOf(new Date()));render()};
+
+  // vira a semana sozinho na segunda-feira
+  setInterval(function(){
+    var cur=mondayOf(new Date());
+    if(follow && iso(cur)!==iso(weekStart)){weekStart=cur;render()}
+    else if(!follow && iso(cur)===iso(weekStart)){follow=true}
+  },60000);
+
+  function load(){
+    fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+      entries=(j.vods||[]).map(function(v){return {id:v.id,date:v.date,minutes:Math.round(v.seconds/60)}});
+      $("upd").textContent=j.updated?"Atualizado em "+new Date(j.updated).toLocaleString("pt-BR"):"";
+      render();
+    }).catch(function(){$("upd").textContent="Não foi possível carregar os dados."});
+  }
+  render(); load(); setInterval(load,10*60*1000);
+})();
+</script>
+</body>
+</html>
