@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-14T04:47:01.828Z",
+ "updated": "2026-12-14T21:55:16.552Z",
  "vods": [
+  {
+   "id": "2958553498",
+   "date": "2026-12-14",
+   "seconds": 7981,
+   "server": "deusold",
+   "title": "[DEUSOLD][18+] Boraaa! - !celesta !instagram !pix - CUPOM: GORDAO5"
+  },
   {
    "id": "2955510488",
    "date": "2026-12-11",
    "seconds": 32951,
    "server": "exordion",
    "title": "CELESTA! Exordion.com.br  !exordion !celesta !instagram !pix - CUPOM: GORDAO5"
-  },
-  {
-   "id": "2955089920",
-   "date": "2026-12-10",
-   "seconds": 15322,
-   "server": "deusold",
-   "title": "[DEUSOLD][18+]  !exordion !celesta !instagram !pix - CUPOM: GORDAO5"
   },
   {
    "id": "2954886024",
@@ -23,11 +23,11 @@
    "title": "Exordion.com.br   !exordion !celesta   !deusold !instagram !pix - CUPOM: GORDAO5"
   },
   {
-   "id": "2954173302",
-   "date": "2026-12-09",
-   "seconds": 18119,
+   "id": "2955089920",
+   "date": "2026-12-10",
+   "seconds": 15322,
    "server": "deusold",
-   "title": "[DEUSOLD][18+} BORA!    !deusold !instagram !pix - !exordion !celesta -CUPOM: GORDAO5 + 5% nos DONATES!"
+   "title": "[DEUSOLD][18+]  !exordion !celesta !instagram !pix - CUPOM: GORDAO5"
   },
   {
    "id": "2953905637",
@@ -37,11 +37,11 @@
    "title": "CELESTA! Exordion.com.br    !deusold !instagram !pix - !exordion !celesta -CUPOM: GORDAO5 + 5% nos DONATES!"
   },
   {
-   "id": "2953226821",
-   "date": "2026-12-08",
-   "seconds": 16004,
+   "id": "2954173302",
+   "date": "2026-12-09",
+   "seconds": 18119,
    "server": "deusold",
-   "title": "[DEUSOLD][+18] Abertura do Olderion 08/12    !deusold !instagram !pix - !exordion !celesta -CUPOM: GORDAO5 + 5% nos DONATES!"
+   "title": "[DEUSOLD][18+} BORA!    !deusold !instagram !pix - !exordion !celesta -CUPOM: GORDAO5 + 5% nos DONATES!"
   },
   {
    "id": "2952881984",
@@ -49,6 +49,13 @@
    "seconds": 10918,
    "server": "exordion",
    "title": "CELESTA! Exordion.com.br    !exordion !celesta - CUPOM: GORDAO5 + 5% nos DONATES!"
+  },
+  {
+   "id": "2953226821",
+   "date": "2026-12-08",
+   "seconds": 16004,
+   "server": "deusold",
+   "title": "[DEUSOLD][+18] Abertura do Olderion 08/12    !deusold !instagram !pix - !exordion !celesta -CUPOM: GORDAO5 + 5% nos DONATES!"
   },
   {
    "id": "2952217019",
@@ -100,16 +107,16 @@
    "title": "Novo mundo do exordion, CELESTA! Exordion.com.br    !exordion !celesta - CUPOM: GORDAO5"
   },
   {
-   "id": "2942277245",
+   "id": "2942678834",
    "date": "2026-11-27",
-   "seconds": 20585,
+   "seconds": 24595,
    "server": "exordion",
    "title": "Novo mundo do exordion, CELESTA! Exordion.com.br    !exordion !celesta - CUPOM: GORDAO5"
   },
   {
-   "id": "2942678834",
+   "id": "2942277245",
    "date": "2026-11-27",
-   "seconds": 24595,
+   "seconds": 20585,
    "server": "exordion",
    "title": "Novo mundo do exordion, CELESTA! Exordion.com.br    !exordion !celesta - CUPOM: GORDAO5"
   }
