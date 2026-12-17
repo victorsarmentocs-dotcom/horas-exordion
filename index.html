@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Horas de live – gordao74</title>
-<meta name="claude:search" content="Painel semanal de horas de live do streamer gordao74 em dois servidores de Tibia, Exordion (meta de 20 horas) e DEUSOLD (meta de 15 horas). Semana de segunda a domingo, barras de progresso, horas por dia e histórico das últimas semanas.">
+<title>Horas no Exordion – gordao74</title>
+<meta name="claude:search" content="Painel semanal de horas de live do streamer gordao74 no servidor Exordion de Tibia (meta de 20 horas). Semana de segunda a domingo, barras de progresso, horas por dia e histórico das últimas semanas.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f4fb;--card:#fff;--text:#1c1830;--muted:#6b6784;--line:#e4e0f0;--accent:#7c3aed;--accent2:#0284c7;--ok:#16a34a;--bar:#ece8f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -46,8 +46,8 @@ h2{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 </head>
 <body>
 <main>
-  <h1>Horas de live</h1>
-  <div class="sub">Canal <a href="https://www.twitch.tv/gordao74" style="color:var(--accent)">gordao74</a> · semana de segunda a domingo · Exordion 20h · DEUSOLD 15h</div>
+  <h1>Horas no Exordion</h1>
+  <div class="sub">Canal <a href="https://www.twitch.tv/gordao74" style="color:var(--accent)">gordao74</a> · semana de segunda a domingo · meta de 20h</div>
   <div class="note" id="upd" style="margin:-8px 0 12px"></div>
 
   <div class="nav">
@@ -72,8 +72,7 @@ h2{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 <script>
 (function(){
   var SERVERS=[
-    {k:"exordion",name:"Exordion",goal:20*60,color:"var(--accent)"},
-    {k:"deusold",name:"DEUSOLD",goal:15*60,color:"var(--accent2)"}
+    {k:"exordion",name:"Exordion",goal:20*60,color:"var(--accent)"}
   ];
   var DAYS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
   var entries=[], follow=true;
@@ -121,7 +120,7 @@ h2{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
     $("servers").innerHTML=html;
 
     var a=iso(weekStart), b=iso(end), L=$("list"); L.textContent="";
-    var list=entries.filter(function(e){return e.date>=a&&e.date<=b}).sort(function(x,y){return x.date<y.date?-1:1});
+    var list=entries.filter(function(e){return e.date>=a&&e.date<=b&&SERVERS.some(function(s){return s.k===e.server})}).sort(function(x,y){return x.date<y.date?-1:1});
     if(!list.length)L.innerHTML='<div class="empty">Nenhum VOD nesta semana.</div>';
     list.forEach(function(e){
       var S=SERVERS.filter(function(s){return s.k===e.server})[0], dd=parse(e.date);
@@ -138,7 +137,7 @@ h2{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
       SERVERS.forEach(function(S){
         var t=wd[S.k].total;
         tr+='<div class="track"><div class="fill" style="width:'+Math.min(100,t/S.goal*100)+'%;background:'+(t>=S.goal?'var(--ok)':S.color)+'"></div></div>';
-        tx+='<div>'+S.name.slice(0,3)+' '+fmtMin(t).replace(" ","&nbsp;")+'</div>';
+        tx+='<div>'+fmtMin(t).replace(" ","&nbsp;")+'</div>';
       });
       var row=document.createElement("div"); row.className="h"+(iso(ws)===iso(weekStart)?" sel":"");
       row.innerHTML='<span>'+dm(ws)+' – '+dm(addDays(ws,6))+'</span><div class="tracks">'+tr+'</div><div>'+tx+'</div>';
